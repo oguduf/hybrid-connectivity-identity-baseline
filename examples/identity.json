@@ -1,0 +1,45 @@
+{
+  "policies": [
+    {
+      "name": "Require MFA",
+      "state": "enabledForReportingButNotEnforced",
+      "targets": [
+        "users"
+      ],
+      "grant": "mfa",
+      "exclude_emergency_accounts": true
+    },
+    {
+      "name": "Block legacy authentication",
+      "state": "enabledForReportingButNotEnforced",
+      "targets": [
+        "legacy_authentication"
+      ],
+      "grant": "block",
+      "exclude_emergency_accounts": true
+    },
+    {
+      "name": "Admin access controls",
+      "state": "enabledForReportingButNotEnforced",
+      "targets": [
+        "administrators"
+      ],
+      "grant": "mfa",
+      "exclude_emergency_accounts": true
+    }
+  ],
+  "iam_policy": {
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Effect": "Allow",
+        "Action": [
+          "ec2:DescribeVpcs",
+          "ec2:DescribeSubnets",
+          "ec2:DescribeTransitGateways"
+        ],
+        "Resource": "*"
+      }
+    ]
+  }
+}
