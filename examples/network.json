@@ -1,0 +1,28 @@
+{
+  "networks": {
+    "onprem": "10.0.0.0/16",
+    "azure_hub": "10.10.0.0/16",
+    "azure_spoke": "10.20.0.0/16",
+    "aws_vpc": "10.30.0.0/16"
+  },
+  "asn": {
+    "onprem": 65001,
+    "azure_vpn": 65515,
+    "aws_tgw": 64520,
+    "aws_dx_gateway": 64521
+  },
+  "connectivity": {
+    "primary": "dedicated ExpressRoute and Direct Connect",
+    "backup": "BGP IPsec VPN"
+  },
+  "routing": {
+    "advertised_prefixes": [
+      "10.0.0.0/16",
+      "10.10.0.0/16",
+      "10.20.0.0/16",
+      "10.30.0.0/16"
+    ],
+    "filter_policy": "explicit prefix allowlists",
+    "preference": "dedicated before VPN"
+  }
+}
